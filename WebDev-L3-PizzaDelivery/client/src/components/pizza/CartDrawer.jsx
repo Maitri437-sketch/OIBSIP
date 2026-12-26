@@ -1,12 +1,13 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { ArrowRight, Minus, Pencil, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import { formatINR, getPizzaImage } from '../../utils/pizzaMedia';
 
 const CartDrawer = () => {
-  const { items, isOpen, setIsOpen, updateQuantity, removeItem, clearCart, summary } = useCart();
+  const { items, isOpen, setIsOpen, updateQuantity, removeItem, clearCart, summary, syncedToServer } =
+    useCart();
   const { showToast } = useToast();
 
   const freeDeliveryRemaining = Math.max(0, 699 - summary.subtotal);
@@ -40,7 +41,8 @@ const CartDrawer = () => {
                 <div>
                   <h2 className="font-display text-xl font-semibold text-cream-50">Your Box</h2>
                   <p className="text-xs text-cream-400">
-                    {summary.count} {summary.count === 1 ? 'pizza' : 'pizzas'} selected · Day 1 Cart Preview
+                    {summary.count} {summary.count === 1 ? 'pizza' : 'pizzas'} ·{' '}
+                    {syncedToServer ? 'Synced to Account' : 'Local Cart'}
                   </p>
                 </div>
               </div>
@@ -80,23 +82,32 @@ const CartDrawer = () => {
                   </div>
                   <h3 className="mt-4 font-display text-xl text-cream-50">Your pizza box is empty</h3>
                   <p className="mt-2 max-w-xs text-sm text-cream-400">
-                    Explore our blistered wood-fired signatures and add your favorites to preview your order.
+                    Add wood-fired signatures or build a custom creation in our 4-step studio.
                   </p>
-                  <Link
-                    to="/menu"
-                    onClick={() => setIsOpen(false)}
-                    className="btn-ember mt-6 px-6 py-2.5 text-xs"
-                  >
-                    Explore Menu
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  <div className="mt-6 flex flex-col gap-2">
+                    <Link
+                      to="/menu"
+                      onClick={() => setIsOpen(false)}
+                      className="btn-ember px-6 py-2.5 text-xs"
+                    >
+                      Explore Menu
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <Link
+                      to="/craft-studio"
+                      onClick={() => setIsOpen(false)}
+                      className="btn-glass px-6 py-2.5 text-xs"
+                    >
+                      Build Custom Pizza
+                    </Link>
+                  </div>
                 </div>
               ) : (
                 <div className="space-y-3.5">
                   {items.map((item) => (
                     <div
                       key={item.key}
-                      className="flex items-center gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3"
+                      className="flex items-start gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-3"
                     >
                       <img
                         src={getPizzaImage(item)}
@@ -106,6 +117,11 @@ const CartDrawer = () => {
                       <div className="min-w-0 flex-1">
                         <h3 className="truncate font-semibold text-cream-50">{item.name}</h3>
                         <p className="text-xs text-cream-400">{formatINR(item.price)} each</p>
+                        {item.itemType === 'custom' && item.customization && (
+                          <p className="mt-0.5 line-clamp-1 text-[11px] text-cream-500">
+                            {item.customization.base?.name} · {item.customization.sauce?.name}
+                          </p>
+                        )}
                         <div className="mt-2 flex items-center gap-2">
                           <div className="flex items-center gap-1.5 rounded-full border border-white/10 bg-charcoal-950/60 px-1.5 py-0.5">
                             <button
@@ -128,6 +144,18 @@ const CartDrawer = () => {
                               <Plus className="h-3 w-3" />
                             </button>
                           </div>
+
+                          {item.itemType === 'custom' && (
+                            <Link
+                              to={`/craft-studio?edit=${encodeURIComponent(item.key)}`}
+                              onClick={() => setIsOpen(false)}
+                              className="rounded-full p-1.5 text-ember-400 transition hover:bg-ember-500/15"
+                              aria-label={`Edit ${item.name}`}
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </Link>
+                          )}
+
                           <button
                             type="button"
                             onClick={() => {
@@ -164,7 +192,7 @@ const CartDrawer = () => {
                   </div>
                   <div className="flex justify-between text-cream-400">
                     <span>Delivery</span>
-                    <span className={summary.deliveryFee === 0 ? 'text-emerald-400 font-medium' : ''}>
+                    <span className={summary.deliveryFee === 0 ? 'font-medium text-emerald-400' : ''}>
                       {summary.deliveryFee === 0 ? 'FREE' : formatINR(summary.deliveryFee)}
                     </span>
                   </div>
@@ -174,20 +202,14 @@ const CartDrawer = () => {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    showToast(
-                      'Checkout & Razorpay Test Mode unlock in Day 3! Your cart is saved locally.',
-                      'info',
-                      4200
-                    )
-                  }
+                <Link
+                  to="/cart"
+                  onClick={() => setIsOpen(false)}
                   className="btn-ember mt-4 w-full py-3.5"
                 >
-                  Checkout Unlocks on Day 3
+                  Open Full Cart Summary
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </Link>
 
                 <button
                   type="button"

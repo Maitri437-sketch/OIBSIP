@@ -61,7 +61,7 @@ const HeroSection = () => (
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link to="/craft-studio" className="btn-glass px-7 py-3.5 text-sm">
-            Preview Custom Builder
+            Build Custom Pizza
           </Link>
         </motion.div>
 

@@ -26,13 +26,13 @@ const BuilderTeaserSection = () => (
         <div className="lg:col-span-7">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-ember-500/35 bg-ember-500/10 px-3.5 py-1 text-xs font-semibold text-ember-400">
             <Sparkles className="h-3.5 w-3.5" />
-            Launching on Day 2
+            Live Now · Interactive Studio
           </span>
           <h2 className="mt-4 font-display text-3xl font-semibold leading-tight text-cream-50 sm:text-4xl lg:text-5xl">
             Design Your Own <span className="text-gradient-ember">Masterpiece</span>
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-cream-300 sm:text-base">
-            Our upcoming 4-step interactive Custom Pizza Studio lets you pair crusts, sauces, cheeses, and toppings with real-time dynamic pricing synced straight to your MongoDB cart.
+            Our interactive 4-step Custom Pizza Studio lets you pair crusts, sauces, cheeses, and toppings with real-time dynamic pricing synced straight to your MongoDB cart.
           </p>
 
           <ul className="mt-6 space-y-2.5">
@@ -48,7 +48,7 @@ const BuilderTeaserSection = () => (
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/craft-studio" className="btn-ember px-7 py-3.5">
-              Preview Custom Studio
+              Launch Custom Studio
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link to="/about" className="btn-glass px-6 py-3.5">

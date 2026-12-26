@@ -7,6 +7,9 @@ import env from './config/env.js';
 import errorHandler from './middleware/errorHandler.js';
 import notFound from './middleware/notFound.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
+import authRoutes from './routes/authRoutes.js';
+import cartRoutes from './routes/cartRoutes.js';
+import customPizzaRoutes from './routes/customPizzaRoutes.js';
 import healthRoutes from './routes/healthRoutes.js';
 import pizzaRoutes from './routes/pizzaRoutes.js';
 
@@ -50,9 +53,12 @@ app.get('/', (_req, res) => {
   });
 });
 
-// Day 1 Routes
+// Day 1 & Day 2 Routes
 app.use('/api/health', healthRoutes);
 app.use('/api/pizzas', pizzaRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/custom-pizzas', customPizzaRoutes);
+app.use('/api/cart', cartRoutes);
 
 // 404 & centralized error handler
 app.use(notFound);

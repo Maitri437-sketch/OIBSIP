@@ -19,11 +19,12 @@ const roadmap = [
   {
     day: 'Day 2',
     title: 'Authentication & Interactive Custom Pizza Builder',
-    status: 'Upcoming',
+    status: 'Completed',
+    active: true,
     items: [
       'JWT login/register, bcrypt hashing & Nodemailer email verification',
       'Forgot password / expiring token reset flow & protected routes',
-      '4-step Custom Pizza Builder (5+ bases, 5+ sauces, cheeses, veggies) + DB cart',
+      '4-step Custom Pizza Builder (6 bases, 6 sauces, 5 cheeses, 10 veggies) + DB cart',
     ],
   },
   {
@@ -167,7 +168,7 @@ const AboutPage = () => {
                 <Clock className="h-4 w-4 text-ember-400" />
                 Active Phase
               </div>
-              <p className="mt-2 font-display text-xl font-semibold text-cream-50">Day 1</p>
+              <p className="mt-2 font-display text-xl font-semibold text-cream-50">Day 2</p>
               <p className="mt-1 text-xs text-cream-500">{health.phase}</p>
             </div>
           </div>

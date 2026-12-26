@@ -2,7 +2,6 @@ import rateLimit from 'express-rate-limit';
 
 /**
  * General API rate limiter to prevent abuse.
- * Tighter auth & payment limiters will be added in Days 2 and 3.
  */
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
@@ -12,5 +11,19 @@ export const apiLimiter = rateLimit({
   message: {
     success: false,
     message: 'Too many requests from this IP. Please try again after 15 minutes.',
+  },
+});
+
+/**
+ * Stricter rate limiter for authentication & password reset endpoints.
+ */
+export const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  limit: 25,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many authentication attempts. Please wait 15 minutes and try again.',
   },
 });

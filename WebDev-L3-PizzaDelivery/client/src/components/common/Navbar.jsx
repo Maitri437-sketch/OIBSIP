@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Flame, Menu, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { Flame, LogIn, Menu, ShoppingBag, User, X } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 
 const navLinks = [
@@ -15,6 +16,7 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { summary, setIsOpen } = useCart();
+  const { isAuthenticated, user } = useAuth();
   const location = useLocation();
 
   useEffect(() => {
@@ -89,13 +91,23 @@ const Navbar = () => {
 
           {/* Actions */}
           <div className="flex items-center gap-2.5">
-            <Link
-              to="/craft-studio"
-              className="hidden items-center gap-1.5 rounded-full border border-ember-500/30 bg-ember-500/10 px-3.5 py-2 text-xs font-semibold text-ember-400 transition hover:bg-ember-500/20 lg:inline-flex"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Day 2 Studio
-            </Link>
+            {isAuthenticated ? (
+              <Link
+                to="/profile"
+                className="hidden items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/10 px-3.5 py-2 text-xs font-semibold text-cream-100 transition hover:bg-ember-500/20 sm:inline-flex"
+              >
+                <User className="h-3.5 w-3.5 text-ember-400" />
+                <span className="max-w-[90px] truncate">{user?.name?.split(' ')[0] || 'Profile'}</span>
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                className="hidden items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.06] px-4 py-2 text-xs font-semibold text-cream-100 transition hover:border-ember-500/50 hover:bg-ember-500/15 sm:inline-flex"
+              >
+                <LogIn className="h-3.5 w-3.5 text-ember-400" />
+                Sign In
+              </Link>
+            )}
 
             <button
               type="button"
@@ -153,6 +165,18 @@ const Navbar = () => {
                   {link.label}
                 </NavLink>
               ))}
+              <Link
+                to="/cart"
+                className="rounded-2xl px-4 py-3 text-sm font-semibold text-cream-300 transition hover:bg-white/[0.06]"
+              >
+                Cart ({summary.count})
+              </Link>
+              <Link
+                to={isAuthenticated ? '/profile' : '/login'}
+                className="mt-1 rounded-2xl border border-ember-500/35 bg-ember-500/15 px-4 py-3 text-sm font-semibold text-ember-300"
+              >
+                {isAuthenticated ? `My Profile (${user?.name?.split(' ')[0]})` : 'Sign In / Register'}
+              </Link>
             </motion.nav>
           )}
         </AnimatePresence>

@@ -12,6 +12,23 @@ const env = {
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   mongoUri: (process.env.MONGODB_URI || '').trim(),
   isProduction: process.env.NODE_ENV === 'production',
+
+  // Day 2: JWT Authentication
+  jwtSecret: (process.env.JWT_SECRET || '').trim(),
+  jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+
+  // Day 2: Nodemailer SMTP Configuration
+  smtpHost: (process.env.SMTP_HOST || '').trim(),
+  smtpPort: Number(process.env.SMTP_PORT) || 587,
+  smtpUser: (process.env.SMTP_USER || '').trim(),
+  smtpPass: (process.env.SMTP_PASS || '').trim(),
+  emailFrom: process.env.EMAIL_FROM || 'Crust & Craft <noreply@crustandcraft.dev>',
 };
+
+export const isSmtpConfigured = () =>
+  Boolean(env.smtpHost && env.smtpUser && env.smtpPass);
+
+export const getPrimaryClientUrl = () =>
+  env.clientUrl.split(',')[0].trim().replace(/\/+$/, '');
 
 export default env;

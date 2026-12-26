@@ -1,3 +1,4 @@
+import dns from 'dns';
 import mongoose from 'mongoose';
 import env from './env.js';
 
@@ -50,6 +51,21 @@ const connectDB = async () => {
     console.log(`[DB] MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
     return true;
   } catch (error) {
+    // Handle Windows / ISP routers that refuse DNS SRV lookups for mongodb+srv://
+    if (error.message && error.message.includes('querySrv ECONNREFUSED')) {
+      try {
+        console.warn('[DB] Local DNS refused SRV lookup. Retrying with public DNS (8.8.8.8, 1.1.1.1)...');
+        dns.setServers(['8.8.8.8', '1.1.1.1']);
+        const conn = await mongoose.connect(env.mongoUri, {
+          serverSelectionTimeoutMS: 10000,
+        });
+        console.log(`[DB] MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+        return true;
+      } catch (retryError) {
+        console.error(`[DB] Connection failed after DNS retry: ${retryError.message}`);
+        return false;
+      }
+    }
     console.error(`[DB] Connection failed: ${error.message}`);
     return false;
   }
