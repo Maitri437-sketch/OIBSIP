@@ -9,12 +9,22 @@ import { verifyAuthToken } from '../utils/tokenUtils.js';
 export const protect = async (req, res, next) => {
   try {
     const authHeader = req.headers.authorization || '';
-    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : null;
+    const tokenMatch = authHeader.match(/^Bearer\s+(\S+)/i);
+    const token = tokenMatch ? tokenMatch[1] : null;
 
     if (!token) {
       return res.status(401).json({
         success: false,
         message: 'Authentication required. Please log in.',
+      });
+    }
+
+    const decoded = verifyAuthToken(token);
+
+    if (!decoded.sub || !/^[a-f\d]{24}$/i.test(decoded.sub)) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid authentication token.',
       });
     }
 
@@ -25,8 +35,9 @@ export const protect = async (req, res, next) => {
       });
     }
 
-    const decoded = verifyAuthToken(token);
-    const user = await User.findById(decoded.sub);
+    const user = await User.findById(decoded.sub).select(
+      '_id name email role isEmailVerified phone defaultAddress'
+    );
 
     if (!user) {
       return res.status(401).json({
