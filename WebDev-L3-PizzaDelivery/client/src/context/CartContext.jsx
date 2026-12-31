@@ -257,6 +257,16 @@ export const CartProvider = ({ children }) => {
     setItems([]);
   }, [isAuthenticated]);
 
+  const refreshCart = useCallback(async () => {
+    if (!isAuthenticated) return;
+    try {
+      const res = await fetchServerCart();
+      setItems(res.data?.items || []);
+    } catch {
+      // Ignore transient errors
+    }
+  }, [isAuthenticated]);
+
   const summary = useMemo(() => calculateSummary(items), [items]);
 
   return (
@@ -273,6 +283,7 @@ export const CartProvider = ({ children }) => {
         updateQuantity,
         removeItem,
         clearCart,
+        refreshCart,
         summary,
       }}
     >

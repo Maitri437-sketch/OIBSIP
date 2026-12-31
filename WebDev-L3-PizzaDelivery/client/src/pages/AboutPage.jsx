@@ -30,7 +30,8 @@ const roadmap = [
   {
     day: 'Day 3',
     title: 'Razorpay Test Payments & Order Tracking',
-    status: 'Upcoming',
+    status: 'Completed',
+    active: true,
     items: [
       'Backend Order & Payment models with checkout address flow',
       'Razorpay Test Mode order creation & HMAC signature verification',
@@ -40,7 +41,8 @@ const roadmap = [
   {
     day: 'Day 4',
     title: 'Admin Console, Inventory & Automated Alerts',
-    status: 'Upcoming',
+    status: 'Completed',
+    active: true,
     items: [
       'Separate admin login, RBAC & analytics dashboard',
       'Atomic stock deduction & manual inventory CRUD with thresholds',
@@ -168,7 +170,7 @@ const AboutPage = () => {
                 <Clock className="h-4 w-4 text-ember-400" />
                 Active Phase
               </div>
-              <p className="mt-2 font-display text-xl font-semibold text-cream-50">Day 2</p>
+              <p className="mt-2 font-display text-xl font-semibold text-cream-50">Day 4</p>
               <p className="mt-1 text-xs text-cream-500">{health.phase}</p>
             </div>
           </div>

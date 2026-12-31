@@ -59,4 +59,44 @@ export const removeServerCartItem = async (itemKey) =>
   (await api.delete(`/cart/items/${encodeURIComponent(itemKey)}`)).data;
 export const clearServerCart = async () => (await api.delete('/cart')).data;
 
+// --- Day 3: Razorpay Payments & Orders ---
+export const fetchPaymentConfig = async () => (await api.get('/payments/config')).data;
+export const createPaymentOrder = async (deliveryAddress) =>
+  (await api.post('/payments/create-order', { deliveryAddress })).data;
+export const verifyRazorpayPayment = async (payload) =>
+  (await api.post('/payments/verify', payload)).data;
+export const markRazorpayPaymentFailed = async (payload) =>
+  (await api.post('/payments/mark-failed', payload)).data;
+
+export const fetchMyOrders = async () => (await api.get('/orders/my')).data;
+export const fetchOrderById = async (orderId) => (await api.get(`/orders/${orderId}`)).data;
+export const reorderPreviousOrder = async (orderId) =>
+  (await api.post(`/orders/${orderId}/reorder`)).data;
+
+// --- Day 4: Admin Portal & Inventory Management ---
+export const adminLoginApi = async (payload) => (await api.post('/admin/auth/login', payload)).data;
+export const fetchAdminDashboard = async () => (await api.get('/admin/dashboard')).data;
+export const fetchAdminOrders = async (params = {}) => (await api.get('/admin/orders', { params })).data;
+export const updateAdminOrderStatus = async (orderId, payload) =>
+  (await api.patch(`/admin/orders/${orderId}/status`, payload)).data;
+
+export const fetchAdminInventory = async (params = {}) =>
+  (await api.get('/admin/inventory', { params })).data;
+export const createAdminInventoryItem = async (payload) =>
+  (await api.post('/admin/inventory', payload)).data;
+export const updateAdminInventoryItem = async (id, payload) =>
+  (await api.put(`/admin/inventory/${id}`, payload)).data;
+export const adjustAdminInventoryStock = async (id, payload) =>
+  (await api.patch(`/admin/inventory/${id}/stock`, payload)).data;
+export const deleteAdminInventoryItem = async (id) =>
+  (await api.delete(`/admin/inventory/${id}`)).data;
+
+export const fetchAlertSettings = async () => (await api.get('/admin/alerts/settings')).data;
+export const updateAlertSettings = async (payload) =>
+  (await api.put('/admin/alerts/settings', payload)).data;
+export const triggerLowStockCheckNow = async (force = false) =>
+  (await api.post('/admin/alerts/check-now', { force })).data;
+export const markAdminNotificationsRead = async () =>
+  (await api.patch('/admin/notifications/read-all')).data;
+
 export default api;

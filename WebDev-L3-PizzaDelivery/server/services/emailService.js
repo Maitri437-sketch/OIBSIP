@@ -119,3 +119,51 @@ export const sendPasswordResetEmail = async ({ to, name, rawToken }) => {
     devActionUrl: resetUrl,
   });
 };
+
+export const sendLowStockAlertEmail = async ({ to, items }) => {
+  const rowsHtml = items
+    .map(
+      (item) => `
+      <tr>
+        <td style="padding:8px 10px;border-bottom:1px solid #2e2722;color:#faf5ee;">${item.name}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid #2e2722;color:#b8aca0;text-transform:capitalize;">${item.category}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid #2e2722;color:#f87171;font-weight:700;">${item.stock} ${item.unit}</td>
+        <td style="padding:8px 10px;border-bottom:1px solid #2e2722;color:#fb923c;">${item.lowStockThreshold}</td>
+      </tr>`
+    )
+    .join('');
+
+  const adminUrl = `${getPrimaryClientUrl()}/admin/inventory`;
+  const html = wrapHtmlTemplate({
+    heading: `Low-Stock Alert (${items.length} item${items.length === 1 ? '' : 's'})`,
+    bodyHtml: `
+      <p style="margin:0 0 14px;">The following kitchen inventory items have fallen at or below their configured low-stock threshold:</p>
+      <table width="100%" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse:collapse;background:#110f0d;border-radius:10px;overflow:hidden;">
+        <thead>
+          <tr style="text-align:left;color:#8f8275;">
+            <th style="padding:8px 10px;border-bottom:1px solid #2e2722;">Item</th>
+            <th style="padding:8px 10px;border-bottom:1px solid #2e2722;">Category</th>
+            <th style="padding:8px 10px;border-bottom:1px solid #2e2722;">Current</th>
+            <th style="padding:8px 10px;border-bottom:1px solid #2e2722;">Threshold</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    `,
+    ctaLabel: 'Open Inventory Manager',
+    ctaUrl: adminUrl,
+    footerNote: 'Duplicate alerts are suppressed automatically until each item is restocked above its threshold.',
+  });
+
+  const textSummary = items
+    .map((i) => `- ${i.name} (${i.category}): ${i.stock} ${i.unit} left (threshold: ${i.lowStockThreshold})`)
+    .join('\n');
+
+  return sendMailOrPreview({
+    to,
+    subject: `[Crust & Craft] Low-Stock Alert: ${items.length} ingredient(s) need restocking`,
+    text: `Low-stock ingredients:\n${textSummary}\nManage inventory: ${adminUrl}`,
+    html,
+    devActionUrl: adminUrl,
+  });
+};

@@ -3,7 +3,7 @@
 > **Oasis Infobyte Web Development Internship — Level 3**  
 > Full-Stack MERN Pizza Delivery, Customization, Payment & Inventory Management Platform.
 
-> **Current Status:** **Day 2 Completed** (JWT Authentication, bcrypt, Nodemailer Email Verification & Password Reset, Protected Routes, 4-Step Custom Pizza Builder & Cart Sync).
+> **Current Status:** **Day 4 Completed** (Separate Admin Login & RBAC, Analytics Dashboard with Recharts, Inventory CRUD, Atomic Stock Deduction, `node-cron` + Nodemailer Low-Stock Alerts & Socket.IO Real-Time Order Updates).
 
 ---
 
@@ -74,8 +74,8 @@ Frontend runs at `http://localhost:5173`.
 ## Five-Day Commit Plan
 
 - **Day 1:** `Day 1: Initialize Crust & Craft MERN application and premium UI` *(done)*
-- **Day 2:** `Day 2: Implement secure authentication and pizza customization` *(current)*
-- **Day 3:** `Day 3: Integrate Razorpay test payments and order tracking`
+- **Day 2:** `Day 2: Implement secure authentication and pizza customization` *(done)*
+- **Day 3:** `Day 3: Integrate Razorpay test payments and order tracking` *(current)*
 - **Day 4:** `Day 4: Build admin dashboard and automated inventory management`
 - **Day 5:** `Day 5: Complete testing, responsive polish and project documentation`
 

@@ -1,5 +1,5 @@
 import { getDbStatus } from '../config/db.js';
-import env, { isSmtpConfigured } from '../config/env.js';
+import env, { isRazorpayConfigured, isSmtpConfigured } from '../config/env.js';
 
 /**
  * @desc    API health check endpoint
@@ -12,7 +12,7 @@ export const getHealth = (req, res) => {
   res.status(200).json({
     success: true,
     service: 'Crust & Craft API',
-    phase: 'Day 2 - Authentication, Builder & Cart',
+    phase: 'Day 4 - Admin Console, Inventory & Real-Time Updates',
     environment: env.nodeEnv,
     timestamp: new Date().toISOString(),
     uptimeSeconds: Math.round(process.uptime()),
@@ -20,6 +20,9 @@ export const getHealth = (req, res) => {
     services: {
       jwtConfigured: Boolean(env.jwtSecret),
       smtpConfigured: isSmtpConfigured(),
+      razorpayConfigured: isRazorpayConfigured(),
+      socketIO: true,
+      inventoryCron: true,
     },
   });
 };

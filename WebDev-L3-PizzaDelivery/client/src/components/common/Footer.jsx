@@ -68,6 +68,11 @@ const Footer = () => {
                     Our Craft &amp; Roadmap
                   </Link>
                 </li>
+                <li>
+                  <Link to="/admin/login" className="transition hover:text-ember-400">
+                    Admin Portal
+                  </Link>
+                </li>
               </ul>
             </div>
 

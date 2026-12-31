@@ -27,3 +27,17 @@ export const authLimiter = rateLimit({
     message: 'Too many authentication attempts. Please wait 15 minutes and try again.',
   },
 });
+
+/**
+ * Rate limiter for payment order creation and verification endpoints.
+ */
+export const paymentLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  limit: 30,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many payment requests. Please wait a few minutes and try again.',
+  },
+});

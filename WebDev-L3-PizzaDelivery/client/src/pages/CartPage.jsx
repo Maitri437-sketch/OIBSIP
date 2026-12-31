@@ -205,20 +205,10 @@ const CartPage = () => {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  showToast(
-                    'Checkout & Razorpay Test Mode go live in Day 3! Everything in your cart is ready.',
-                    'info',
-                    4200
-                  )
-                }
-                className="btn-ember mt-6 w-full py-3.5"
-              >
-                Checkout (Day 3: Razorpay)
+              <Link to="/checkout" className="btn-ember mt-6 w-full py-3.5">
+                Proceed to Checkout
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </Link>
 
               <Link to="/craft-studio" className="btn-glass mt-3 w-full py-2.5 text-xs">
                 <Sparkles className="h-3.5 w-3.5 text-ember-400" />

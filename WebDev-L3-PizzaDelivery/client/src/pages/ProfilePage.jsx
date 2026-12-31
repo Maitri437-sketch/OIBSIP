@@ -339,18 +339,23 @@ const ProfilePage = () => {
         </div>
       </div>
 
-      {/* Order History Teaser (Day 3) */}
+      {/* Order History Link */}
       <div className="glass-panel mt-6 rounded-3xl p-6 text-center sm:text-left">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-xl font-semibold text-cream-50">Order History &amp; Live Tracking</h2>
             <p className="mt-1 text-sm text-cream-400">
-              Razorpay Test Mode checkout and real-time 3-stage order tracking unlock in <strong>Day 3</strong>.
+              View past orders, Razorpay payment receipts, and follow your 3-stage delivery timeline live.
             </p>
           </div>
-          <Link to="/cart" className="btn-glass text-xs">
-            View My Cart
-          </Link>
+          <div className="flex gap-2.5">
+            <Link to="/dashboard" className="btn-ember px-5 py-2.5 text-xs">
+              Open Dashboard
+            </Link>
+            <Link to="/cart" className="btn-glass px-5 py-2.5 text-xs">
+              View Cart
+            </Link>
+          </div>
         </div>
       </div>
     </div>

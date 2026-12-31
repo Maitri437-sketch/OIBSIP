@@ -93,11 +93,11 @@ const Navbar = () => {
           <div className="flex items-center gap-2.5">
             {isAuthenticated ? (
               <Link
-                to="/profile"
+                to="/dashboard"
                 className="hidden items-center gap-2 rounded-full border border-ember-500/30 bg-ember-500/10 px-3.5 py-2 text-xs font-semibold text-cream-100 transition hover:bg-ember-500/20 sm:inline-flex"
               >
                 <User className="h-3.5 w-3.5 text-ember-400" />
-                <span className="max-w-[90px] truncate">{user?.name?.split(' ')[0] || 'Profile'}</span>
+                <span className="max-w-[90px] truncate">{user?.name?.split(' ')[0] || 'Dashboard'}</span>
               </Link>
             ) : (
               <Link
@@ -172,10 +172,10 @@ const Navbar = () => {
                 Cart ({summary.count})
               </Link>
               <Link
-                to={isAuthenticated ? '/profile' : '/login'}
+                to={isAuthenticated ? '/dashboard' : '/login'}
                 className="mt-1 rounded-2xl border border-ember-500/35 bg-ember-500/15 px-4 py-3 text-sm font-semibold text-ember-300"
               >
-                {isAuthenticated ? `My Profile (${user?.name?.split(' ')[0]})` : 'Sign In / Register'}
+                {isAuthenticated ? `Dashboard (${user?.name?.split(' ')[0]})` : 'Sign In / Register'}
               </Link>
             </motion.nav>
           )}

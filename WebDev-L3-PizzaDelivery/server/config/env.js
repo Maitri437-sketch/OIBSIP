@@ -23,10 +23,21 @@ const env = {
   smtpUser: (process.env.SMTP_USER || '').trim(),
   smtpPass: (process.env.SMTP_PASS || '').trim(),
   emailFrom: process.env.EMAIL_FROM || 'Crust & Craft <noreply@crustandcraft.dev>',
+
+  // Day 3: Razorpay Test Mode Configuration
+  razorpayKeyId: (process.env.RAZORPAY_KEY_ID || '').trim(),
+  razorpayKeySecret: (process.env.RAZORPAY_KEY_SECRET || '').trim(),
+
+  // Day 4: Admin & Automated Inventory Alerts
+  adminEmail: (process.env.ADMIN_EMAIL || '').trim(),
+  lowStockCron: (process.env.LOW_STOCK_CRON || '0 */6 * * *').trim(),
 };
 
 export const isSmtpConfigured = () =>
   Boolean(env.smtpHost && env.smtpUser && env.smtpPass);
+
+export const isRazorpayConfigured = () =>
+  Boolean(env.razorpayKeyId && env.razorpayKeySecret);
 
 export const getPrimaryClientUrl = () =>
   env.clientUrl.split(',')[0].trim().replace(/\/+$/, '');
